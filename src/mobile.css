@@ -1,0 +1,144 @@
+/* Mobile-only polish. Desktop and tablet (768px+) are unaffected. */
+@media (max-width:767px){
+html body{overflow-x:clip;-webkit-text-size-adjust:100%}
+html body .al section{padding:44px 20px}
+html body .al h2{font-size:30px!important;line-height:1.18;margin-bottom:16px}
+html body .al p{font-size:15px;line-height:1.7}
+html body .al .pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px}
+html body .al .mt-12,html body .al .mt-14{margin-top:24px}
+
+html body .al .about-hero-split{min-height:calc(100svh - 80px);max-height:none;padding:48px 20px}
+html body .al .about-hero-split h1{font-size:clamp(40px,13vw,56px)}
+html body .al .about-hero-content{gap:18px}
+html body .al .about-hero-line{font-size:21px}
+html body .al .about-hero-sub{font-size:15px}
+html body .al .about-hero-split .pill{min-width:240px}
+
+html body .al .split-sec{gap:24px}
+html body .al #services{gap:20px}
+html body .al #services .svc-img{height:220px;margin-top:16px}
+html body .al #services .item{padding:18px 0}
+html body .al #services .item h3{font-size:24px}
+
+/* desktop-style grids, two per row */
+html body .al .panels{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:10px}
+html body .al .panels>div,html body .al .panels>div:hover{height:180px;border-radius:12px}
+html body .al .panels>div:last-child:nth-child(odd){grid-column:1/-1}
+html body .al .why-grid,html body .al .sm\:grid-cols-2.lg\:grid-cols-3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body .al .mt-8.md\:grid-cols-3{grid-template-columns:repeat(3,1fr);gap:8px}
+html body .al .mt-8.md\:grid-cols-3>*{padding:14px 6px}
+html body .al .sm\:grid-cols-2.lg\:grid-cols-3>*{padding:16px;min-width:0}
+html body .al .why-card{padding:16px;min-width:0}
+html body .al .why-card h3{font-size:17px}
+
+html body .al [class*="min-h-[360px]"]{min-height:300px}
+html body .al [class*="min-h-[258px]"]{min-height:200px}
+
+html body .al .orbit{height:430px}
+html body .al .orbit .main{height:350px;width:240px;margin-left:-120px}
+html body .al .chip{width:70px;height:52px;border-radius:10px}
+
+html body .al .collage,html body .al .collage.exp{height:320px}
+html body .al .icons{gap:20px;font-size:19px}
+html body .al .icons svg{width:38px;height:38px}
+html body .al .strip{padding:28px 20px;gap:8px;font-size:18px}
+html body .al .strip-item{white-space:normal}
+html body .al .four{gap:10px;padding:0 20px 36px}
+html body .al .line{font-size:32px}
+
+html body .al .banner-wrap{padding:24px 20px 0}
+html body .al .banner{height:220px}
+html body .al .stage{grid-template-columns:1fr;gap:4px;margin-top:24px;overflow:visible}
+html body .al .stage>div{justify-self:start!important;text-align:left!important;padding:0 0 14px}
+html body .al .stage h3{font-size:26px!important}
+html body .al .num{font-size:88px;line-height:1;transform:none!important}
+
+html body .al .title{height:220px;min-height:0}
+html body .al .title h1{font-size:40px}
+html body .al #contact{padding:32px 16px;gap:16px}
+html body .al #contact>form,html body .al #contact>div{padding:20px;border-radius:18px}
+html body .al #contact .field{font-size:16px}
+html body .al #contact .info{grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:10px}
+html body .al #contact .info a{width:100%;padding:16px 8px}
+html body .al #contact .info svg{width:26px;height:26px}
+
+html body .al .cta{height:300px;padding:0 20px}
+html body .al .cta>div{padding:28px 20px}
+html body .al footer.three{grid-template-columns:1fr 1fr;gap:28px;padding:44px 20px}
+html body .al footer.three>:first-child,html body .al footer.three>:last-child{grid-column:1/-1;overflow-wrap:anywhere}
+html body .al .foot-links a{padding:4px 0}
+}
+
+/* Care at AISkin: same arrangement as desktop (one tall card left, two stacked right) */
+@media (max-width:767px){
+html body .al div[class*="md:grid-cols-12"]:has([class*="min-h-[258px]"]){grid-template-columns:1.15fr 1fr;gap:10px}
+html body .al div[class*="md:grid-cols-12"]:has([class*="min-h-[258px]"])>*{grid-column:auto;min-width:0;min-height:0}
+html body .al div[class*="md:grid-cols-12"]>div:has([class*="min-h-[258px]"]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;gap:10px}
+html body .al [class*="md:min-h-[540px]"]{min-height:380px}
+html body .al [class*="min-h-[258px]"]{min-height:185px}
+html body .al div[class*="md:grid-cols-12"] [class*="rounded-2xl"] [class*="absolute"]:not(img){padding:12px;left:0;right:0;bottom:0}
+html body .al div[class*="md:grid-cols-12"] h3{font-size:15px;line-height:1.25;margin:0}
+html body .al div[class*="md:grid-cols-12"] a{min-height:34px;margin-top:8px;padding:6px 10px;font-size:9px;letter-spacing:.06em;text-align:center}
+}
+
+/* Same arrangement as desktop, scaled to fit a phone */
+@media (max-width:767px){
+html body .al .about-hero-split{min-height:480px;height:auto;padding:64px 20px}
+
+html body .al .panels{display:flex;flex-direction:row;gap:5px;height:210px}
+html body .al .panels>div{flex:1;height:210px;border-radius:8px;transition:flex .5s cubic-bezier(.16,1,.3,1);-webkit-tap-highlight-color:transparent;cursor:pointer}
+html body .al .panels>div:active,html body .al .panels>div:hover,html body .al .panels>div:focus,html body .al .panels>div:focus-within{flex:3.4;height:210px;border-radius:8px}
+html body .al .panels>div:last-child:nth-child(odd){grid-column:auto}
+
+html body .al .why-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+html body .al .why-card{padding:12px 8px}
+html body .al .why-num{font-size:19px;margin-bottom:6px}
+html body .al .why-card h3{font-size:13px}
+
+/* Our promise */
+html body .al .mt-10.md\:grid-cols-3{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:20px}
+html body .al .mt-10.md\:grid-cols-3>*{padding:14px 7px;min-width:0}
+html body .al .mt-10.md\:grid-cols-3 h3{font-size:14px}
+html body .al .mt-10.md\:grid-cols-3 p{font-size:11px;line-height:1.5;margin-top:8px}
+
+/* Expertise: text left, collage right */
+html body .al section.expertise-white.two{grid-template-columns:1fr 1.25fr;gap:12px;padding-inline:14px}
+html body .al .expertise-white h2{font-size:22px!important}
+html body .al .expertise-white .icons{gap:14px 8px;font-size:13px}
+html body .al .expertise-white .icons svg{width:28px;height:28px}
+html body .al .collage.exp{height:270px}
+html body .al .collage.exp>div{border-width:3px}
+
+html body .al .strip{grid-template-columns:repeat(4,1fr);padding:24px 10px;gap:0;font-size:12px}
+html body .al .strip-item{padding:6px 3px;gap:8px}
+html body .al .strip-item:not(:last-child){border-right:1px solid #F7C1C155}
+html body .al .strip-item svg{width:22px;height:22px}
+html body .al .four{grid-template-columns:repeat(4,1fr);gap:6px;padding-inline:14px}
+html body .al .four>div{border-radius:8px}
+
+/* Stages: staggered left, centre, right */
+html body .al .stage>div:last-child{padding-bottom:12px}
+html body .al .stage:nth-child(2)>div{justify-self:center!important;text-align:center!important}
+html body .al .stage:nth-child(3)>div{justify-self:end!important;text-align:right!important}
+
+/* New here / Have a question */
+html body .al .mt-14.md\:grid-cols-2{grid-template-columns:1fr 1fr;gap:9px}
+html body .al .mt-14.md\:grid-cols-2>*{padding:16px 12px;min-width:0}
+html body .al .mt-14.md\:grid-cols-2 h3{font-size:17px}
+html body .al .mt-14.md\:grid-cols-2 p{font-size:12px}
+html body .al .mt-14.md\:grid-cols-2 a{padding:9px 10px;font-size:9px;letter-spacing:.08em;text-align:center;justify-content:center}
+
+/* Contact: tiles 2x2, full-width map */
+html body .al #contact .info{grid-template-columns:1fr 1fr;gap:8px}
+html body .al #contact .info a{padding:14px 5px;min-width:0}
+html body .al #contact .info p{font-size:11.5px}
+html body .al #contact>div{align-items:stretch}
+html body .al #contact iframe{display:block;width:100%!important;min-width:100%;align-self:stretch;height:240px!important}
+
+/* Social bar and footer */
+html body .al div.bg-nav.py-6>div{padding-inline:20px}
+html body .al footer.three{grid-template-columns:1fr .8fr 1.5fr;gap:12px;padding:36px 16px}
+html body .al footer.three>:first-child,html body .al footer.three>:last-child{grid-column:auto}
+html body .al footer.three h2{font-size:22px!important}
+html body .al footer.three p,html body .al footer.three a{font-size:11px}
+}

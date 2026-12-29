@@ -1,5 +1,21 @@
 import { useState, type FormEvent } from "react";
 import { motion, MotionConfig } from "framer-motion";
+import { useReplayOnScroll } from "../components/about/useReplayOnScroll";
+import { AboutTestimonials } from "../components/about/AboutTestimonials";
+import { AboutDoctor } from "../components/about/AboutDoctor";
+import { AboutBlog } from "../components/about/AboutBlog";
+import { AboutMarquee } from "../components/about/AboutMarquee";
+import { AboutFeatureCards } from "../components/about/AboutFeatureCards";
+import { AboutPhilosophy } from "../components/about/AboutPhilosophy";
+import { AboutConcerns } from "../components/about/AboutConcerns";
+import { AboutJourney } from "../components/about/AboutJourney";
+import { AboutConsultWays } from "../components/about/AboutConsultWays";
+import { AboutSocialBar } from "../components/about/AboutSocialBar";
+import { AboutHighlights } from "../components/about/AboutHighlights";
+import { AboutInvite } from "../components/about/AboutInvite";
+import { AboutTrust } from "../components/about/AboutTrust";
+import { AboutServiceCards } from "../components/about/AboutServiceCards";
+import { AboutProcess } from "../components/about/AboutProcess";
 
 const img = (n: string) => `/about/${n}.jpg`;
 const pic = (n: string) => <img src={img(n)} alt="AISkin clinic" />;
@@ -16,7 +32,7 @@ const skillIcons = [
 const panels = ["hero-reception", "story-waiting-area", "story-consultation", "gallery-rooms", "gallery-signboard"];
 const phone = "+91 99404 42496";
 const mail = "aiskinclinic24@gmail.com";
-const reveal = { initial: { opacity: 0, y: 50 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.05 }, transition: { duration: 0.8 } };
+const reveal = { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: false, amount: 0.05 }, transition: { duration: 0.5, ease: "easeOut" } };
 
 const css = `
 .al{background:#FDF4F2;color:#2B1F22;font-family:Manrope,sans-serif;overflow-x:clip}
@@ -45,13 +61,28 @@ const css = `
 .banner{position:relative;height:520px;border-radius:16px;overflow:hidden}
 .banner>img{object-fit:cover;object-position:center 62%}
 .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,#2A1217 100%);pointer-events:none}
+.about-hero-split{position:relative;background:#2A1217;height:calc(100vh - 100px);min-height:520px;max-height:760px;padding:40px max(20px,6vw);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#FDF4F2;overflow:hidden}
+.about-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+.about-hero-overlay{position:absolute;inset:0;background:rgba(42,18,23,.8);pointer-events:none}
+.about-hero-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:24px}
+.about-hero-split h1{font:400 clamp(48px,7vw,112px)/1 Marcellus,serif;color:#FDF4F2;margin:0;white-space:nowrap;letter-spacing:.04em}
+.about-hero-divider{width:120px;height:1px;background:#F7C1C1;margin:0;transform-origin:center}
+.about-hero-line{margin:0;font:italic 400 clamp(22px,2.4vw,32px)/1.3 'Bodoni Moda',serif;color:#F7C1C1}
+.about-hero-sub{margin:0;max-width:560px;font:400 18px/1.55 Manrope,sans-serif;color:#FDF4F2}
+.about-hero-split .pill{background:#F7C1C1;color:#2B1F22}
+.about-hero-split .pill:hover{background:#FDF4F2}
+@media(max-width:640px){
+.about-hero-split{height:auto;min-height:480px;padding:56px 20px}
+.about-hero-split h1{font-size:48px}
+.about-hero-line{font-size:22px}
+}
 .title{position:relative;height:48vh;min-height:320px;display:grid;place-items:center;color:#FDF4F2;background:#2A1217}
 .title>img{position:absolute;inset:0;opacity:.22}
 .title h1{position:relative}
 .curve{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#6B2A33aa;stroke-width:1.6}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);padding:48px max(20px,10.5vw);text-align:center;font:400 32px/1.2 Marcellus,serif}
-.strip-item{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 16px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);padding:48px max(20px,10.5vw);text-align:center;font:400 clamp(22px,2vw,28px)/1.2 Marcellus,serif}
+.strip-item{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 10px;white-space:nowrap}
 .strip-item:not(:last-child){border-right:1px solid #F7C1C155}
 .strip-item svg{width:28px;height:28px;fill:none;stroke:#F7C1C1;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .line{display:flex;align-items:center;justify-content:center;gap:24px;font:clamp(34px,5vw,66px) Marcellus,serif;color:inherit;text-decoration:none;transition:color .25s ease}
@@ -68,7 +99,7 @@ const css = `
 .why-card:hover{transform:translateY(-6px)}
 .why-num{display:block;font:400 28px 'Bodoni Moda',serif;color:#F7C1C1;margin-bottom:14px}
 .why-card h3{font:400 26px/1.25 Marcellus,serif;color:#FDF4F2;margin:0}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 max(20px,10.5vw)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 max(20px,10.5vw) 56px}
 .four>div{aspect-ratio:4/5;overflow:hidden;border-radius:16px}
 .four img{transition:transform .8s ease}
 .four>div:hover img{transform:scale(1.06)}
@@ -89,6 +120,11 @@ const css = `
 .al .dark,.al .dark section{background:#2A1217;color:#FDF4F2}
 .al .dark em{color:#F7C1C1}
 .al .dark .info a,.al .dark .line{color:#FDF4F2}
+.al .dark section.expertise-white{background:#FFFFFF;color:#2B1F22}
+.al .dark section.expertise-white .icons svg{stroke:#6B2A33}
+.al .dark section.expertise-white .collage>div{border-color:#FFFFFF}
+.al .dark section.journey-white{background:#FFFFFF;color:#2B1F22}
+.al .dark section.inside-white{background:#FFFFFF;color:#2B1F22}
 .al .dark .item{border-color:#FDF4F244}
 .title>img{filter:blur(6px);transform:scale(1.05);opacity:.3}
 .title{overflow:hidden}
@@ -101,7 +137,18 @@ const css = `
 #services .item:last-child{border-bottom:1px solid #FDF4F244}
 #services .item h3{font-size:36px;transition:color .25s ease}
 #services .item.active h3{color:#F7C1C1}
+.split-sec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split-sec.cream-bg{background:#FDF4F2;color:#2B1F22}
+.split-sec.cream-bg .split-label{color:#F7C1C1}
+.split-sec.dark-bg{background:#2A1217;color:#FDF4F2}
+.split-sec.dark-bg .split-label{color:#F7C1C1}
+.split-label{display:block;font:600 12px Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+.split-img{overflow:hidden;border-radius:16px;aspect-ratio:4/3}
+.split-img img{width:100%;height:100%;object-fit:cover;display:block}
+.split-text p{font-size:16px;line-height:1.85;margin:0;opacity:.85}
 @media(max-width:850px){
+.split-sec{grid-template-columns:1fr;gap:32px}
+.split-sec .split-img{order:-1}
 #services .svc-img{height:260px}
 #services .item h3{font-size:28px}
 .three{grid-template-columns:1fr}
@@ -117,9 +164,31 @@ const css = `
 .strip{grid-template-columns:1fr 1fr;font-size:22px}
 .strip-item:not(:last-child){border-right:none}
 .banner{height:260px}
+}
+#contact{padding:80px max(20px,10.5vw);gap:32px;align-items:stretch}
+#contact>form,#contact>div{background:#3A1A21;border:1px solid rgba(247,193,193,.18);border-radius:24px;padding:40px;display:flex;flex-direction:column}
+#contact>form h2{font-size:clamp(32px,4vw,56px);margin:0 0 28px}
+#contact .field{background:#2A1217;border:1px solid rgba(247,193,193,.22);border-radius:12px;margin-bottom:14px;color:#FDF4F2;transition:border-color .25s ease,box-shadow .25s ease}
+#contact .field::placeholder{text-transform:capitalize;color:rgba(253,244,242,.55)}
+#contact .field:focus{outline:none;border-color:#F7C1C1;box-shadow:0 0 0 3px rgba(247,193,193,.22)}
+#contact form .pill{width:100%;margin-top:auto;transition:transform .25s ease,background-color .25s ease}
+#contact form .pill:hover{transform:translateY(-2px)}
+#contact .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+#contact .info a{border:1px solid rgba(247,193,193,.2);border-radius:16px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow-wrap:anywhere;word-break:break-word;transition:transform .25s ease,border-color .25s ease}
+#contact .info a:hover{transform:translateY(-4px);border-color:#F7C1C1}
+#contact .info svg{width:34px;height:34px}
+#contact .info h3{font-size:18px;margin:0}
+#contact .info p{font-size:14px;margin:0;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+#contact>div>p{text-align:center;margin:0 0 20px;line-height:1.7}
+#contact iframe{height:240px!important;border-radius:16px;margin-top:auto}
+@media(max-width:850px){
+#contact{grid-template-columns:1fr;padding:56px 20px}
+#contact>form,#contact>div{padding:24px}
+#contact .info{grid-template-columns:1fr}
 }`;
 
 export default function AboutAll() {
+  useReplayOnScroll();
   const [open, setOpen] = useState(0);
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -142,7 +211,76 @@ export default function AboutAll() {
 
         {/* 1. About Us */}
         <div className="dark">
-        <div className="title">{pic("hero-reception")}<motion.h1 {...reveal}>ABOUT US</motion.h1></div>
+        <div className="about-hero-split">
+          <img className="about-hero-bg" src={img("hero-reception")} alt="AISkin clinic reception" />
+          <div className="about-hero-overlay" aria-hidden="true" />
+          <div className="about-hero-content">
+            <h1 aria-label="About Us">
+              <span aria-hidden="true" style={{ display: "inline-flex" }}>
+                {"ABOUT US".split("").map((ch, i) => (
+                  <motion.span
+                    key={`${ch}-${i}`}
+                    style={{ display: "inline-block", whiteSpace: "pre" }}
+                    initial={{ opacity: 0, y: 36 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.05 }}
+                    transition={{ duration: 0.55, delay: i * 0.045, ease: "easeOut" }}
+                  >
+                    {ch}
+                  </motion.span>
+                ))}
+              </span>
+            </h1>
+            <motion.div
+              className="about-hero-divider"
+              initial={{ scaleX: 0, opacity: 0 }}
+              whileInView={{ scaleX: 1, opacity: 1 }}
+              viewport={{ once: false, amount: 0.05 }}
+              transition={{ duration: 0.6, delay: 0.35, ease: "easeOut" }}
+            />
+            <motion.p
+              className="about-hero-line"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.05 }}
+              transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
+            >
+              Beauty is personal. Care should be too.
+            </motion.p>
+            <motion.p
+              className="about-hero-sub"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.05 }}
+              transition={{ duration: 0.6, delay: 0.55, ease: "easeOut" }}
+            >
+              Skin and Aesthetics Clinic in Old Washermanpet, Chennai
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.05 }}
+              transition={{ duration: 0.55, delay: 0.65, ease: "easeOut" }}
+            >
+              <a className="pill" href="#contact">Book a consultation</a>
+            </motion.div>
+          </div>
+        </div>
+
+        <section className="split-sec cream-bg" style={{ paddingTop: 72 }}>
+          <motion.div className="split-text" {...reveal}>
+            <span className="split-label">Who we are</span>
+            <h2>AISkin Aesthetics &amp; Anti-Aging</h2>
+            <p>AISkin is a skin and aesthetics clinic in Old Washermanpet, Chennai, with 7 years of clinical aesthetic experience. We offer personalized, result-oriented care in a warm and welcoming space.</p>
+          </motion.div>
+          <motion.div className="split-img" {...reveal}>
+            <img src={img("story-waiting-area")} alt="AISkin clinic waiting area" />
+          </motion.div>
+        </section>
+
+        <AboutHighlights />
+
+        <AboutMarquee />
 
         <section id="services" className="two" style={{ alignItems: "end" }}>
           <div>
@@ -167,7 +305,7 @@ export default function AboutAll() {
           </div>
         </section>
 
-        <section style={{ paddingTop: 48, paddingBottom: 48 }}>
+        <section className="inside-white" style={{ paddingTop: 48, paddingBottom: 48 }}>
           <h2 style={{ fontSize: "clamp(36px,5vw,72px)", marginBottom: 32 }}>Inside AISkin</h2>
           <div className="panels">
             {panels.map((p) => {
@@ -189,7 +327,7 @@ export default function AboutAll() {
         </section>
 
         <section style={{ paddingTop: 48, paddingBottom: 56 }}>
-          <h2 style={{ textAlign: "center", marginBottom: 40 }}>Why <em>AISkin</em></h2>
+          <h2 style={{ textAlign: "center", marginBottom: 40 }}>Why AISkin</h2>
           <div className="why-grid">
             {why.map((x, i) => (
               <motion.div className="why-card" key={x} {...reveal}>
@@ -200,7 +338,26 @@ export default function AboutAll() {
           </div>
         </section>
 
+        <AboutTrust />
+
+        <section className="split-sec dark-bg">
+          <motion.div className="split-img" {...reveal}>
+            <img src={img("story-consultation")} alt="AISkin consultation room" />
+          </motion.div>
+          <motion.div className="split-text" {...reveal}>
+            <span className="split-label">Our speciality</span>
+            <h2>Results with a safe, trusted experience</h2>
+            <p>Every plan starts with a consultation, moves to a treatment plan made for you, and continues with follow-up. Our focus is result-oriented treatment with safety and trust for every patient.</p>
+          </motion.div>
+        </section>
+
         </div>
+
+        <AboutFeatureCards />
+
+        <AboutTestimonials />
+
+        <AboutPhilosophy />
 
         {/* 2. Mindly */}
         <div className="light">
@@ -221,7 +378,7 @@ export default function AboutAll() {
                   vectorEffect="non-scaling-stroke"
                   initial={{ strokeDashoffset: 100, opacity: 0 }}
                   whileInView={{ strokeDashoffset: 0, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.05 }}
+                  viewport={{ once: false, amount: 0.05 }}
                   transition={{ duration: 1.4, ease: "easeInOut" }}
                 />
               ))}
@@ -246,6 +403,8 @@ export default function AboutAll() {
 
         </div>
 
+        <AboutDoctor />
+
         {/* 3. Photography */}
         <div className="dark">
         <section className="dk story-grid">
@@ -259,7 +418,9 @@ export default function AboutAll() {
           </motion.div>
         </section>
 
-        <section className="dk two">
+        <AboutConcerns />
+
+        <section className="expertise-white two">
           <motion.div {...reveal}>
             <h2>Our Expertise</h2>
             <div className="icons">
@@ -300,6 +461,8 @@ export default function AboutAll() {
           ))}
         </div>
 
+        <AboutJourney />
+
         <section style={{ textAlign: "center" }}>
           <p>Interested in a consultation?</p>
           <a className="line" href="tel:+919940442496">Contact us</a>
@@ -315,7 +478,7 @@ export default function AboutAll() {
             <div className="stage" key={title}>
               <div>
                 <span className="stage-label">{i === 0 ? "Stage One" : i === 1 ? "Stage Two" : "Stage Three"}</span>
-                <motion.span className="num" initial={{ y: "100%" }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: 1 }}>0{i + 1}</motion.span>
+                <motion.span className="num-wrap" initial="hide" whileInView="show" viewport={{ once: false, amount: 0.05 }} style={{ display: "block" }}><motion.span className="num" style={{ display: "block" }} variants={{ hide: { y: "100%" }, show: { y: 0 } }} transition={{ duration: 0.8 }}>0{i + 1}</motion.span></motion.span>
               </div>
               <div style={{ justifySelf: i === 0 ? "start" : i === 1 ? "center" : "end", textAlign: i === 0 ? "left" : i === 1 ? "center" : "right" }}><h3 style={{ fontSize: "clamp(28px,3.8vw,54px)" }}>{title}</h3><p style={{ fontSize: "clamp(15px,1.4vw,19px)" }}>{text}</p></div>
             </div>
@@ -323,6 +486,16 @@ export default function AboutAll() {
         </section>
 
         </div>
+
+        <AboutConsultWays />
+
+        <AboutBlog />
+
+        <AboutInvite />
+
+        <AboutServiceCards />
+
+        <AboutProcess />
 
         {/* 5. Contact */}
         <div className="dark">
@@ -363,6 +536,7 @@ export default function AboutAll() {
           {pic("hero-reception")}
           <div><h2>Book a Consultation</h2><a className="pill" href="tel:+919940442496">Call now</a></div>
         </div>
+        <AboutSocialBar />
         <footer className="dk three" style={{ padding: "56px max(20px,10.5vw)" }}>
           <div><h2>AISkin</h2><p>Aesthetics &amp; Anti-Aging</p></div>
           <div className="foot-links">
