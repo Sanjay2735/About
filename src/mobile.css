@@ -15,10 +15,13 @@ html body .al .about-hero-sub{font-size:15px}
 html body .al .about-hero-split .pill{min-width:240px}
 
 html body .al .split-sec{gap:24px}
-html body .al #services{gap:20px}
-html body .al #services .svc-img{height:220px;margin-top:16px}
-html body .al #services .item{padding:18px 0}
-html body .al #services .item h3{font-size:24px}
+html body .al .split-sec.dark-bg .split-img{aspect-ratio:4/3!important;height:220px!important;max-width:100%!important}
+html body .al .split-sec.dark-bg .split-text{padding-left:0!important}
+html body .al #services{grid-template-columns:1fr!important;gap:24px}
+html body .al #services .svc-img{height:220px;aspect-ratio:auto;margin-top:16px}
+html body .al #services .item{padding:16px 0}
+html body .al #services .item h3{font-size:24px!important}
+html body .al #services .item p{margin-left:0!important;font-size:14px!important}
 
 /* desktop-style grids, two per row */
 html body .al .panels{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:10px}
@@ -69,16 +72,16 @@ html body .al footer.three>:first-child,html body .al footer.three>:last-child{g
 html body .al .foot-links a{padding:4px 0}
 }
 
-/* Care at AISkin: same arrangement as desktop (one tall card left, two stacked right) */
+/* Care at AISkin: clean single-column stack on mobile */
 @media (max-width:767px){
-html body .al div[class*="md:grid-cols-12"]:has([class*="min-h-[258px]"]){grid-template-columns:1.15fr 1fr;gap:10px}
+html body .al div[class*="md:grid-cols-12"]:has([class*="min-h-[258px]"]){grid-template-columns:1fr;gap:14px}
 html body .al div[class*="md:grid-cols-12"]:has([class*="min-h-[258px]"])>*{grid-column:auto;min-width:0;min-height:0}
-html body .al div[class*="md:grid-cols-12"]>div:has([class*="min-h-[258px]"]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;gap:10px}
-html body .al [class*="md:min-h-[540px]"]{min-height:380px}
-html body .al [class*="min-h-[258px]"]{min-height:185px}
-html body .al div[class*="md:grid-cols-12"] [class*="rounded-2xl"] [class*="absolute"]:not(img){padding:12px;left:0;right:0;bottom:0}
-html body .al div[class*="md:grid-cols-12"] h3{font-size:15px;line-height:1.25;margin:0}
-html body .al div[class*="md:grid-cols-12"] a{min-height:34px;margin-top:8px;padding:6px 10px;font-size:9px;letter-spacing:.06em;text-align:center}
+html body .al div[class*="md:grid-cols-12"]>div:has([class*="min-h-[258px]"]){display:grid;grid-template-columns:1fr;grid-template-rows:auto;gap:14px}
+html body .al [class*="md:min-h-[540px]"]{min-height:0!important;padding:24px!important}
+html body .al [class*="min-h-[258px]"]{min-height:0!important;padding:24px!important}
+html body .al div[class*="md:grid-cols-12"] h3{font-size:22px;line-height:1.25;margin:10px 0 0}
+html body .al div[class*="md:grid-cols-12"] p{font-size:15px;line-height:1.6}
+html body .al div[class*="md:grid-cols-12"] a{min-height:42px;margin-top:16px;padding:10px 20px;font-size:12px;letter-spacing:.1em;text-align:center}
 }
 
 /* Same arrangement as desktop, scaled to fit a phone */
@@ -101,20 +104,24 @@ html body .al .mt-10.md\:grid-cols-3>*{padding:14px 7px;min-width:0}
 html body .al .mt-10.md\:grid-cols-3 h3{font-size:14px}
 html body .al .mt-10.md\:grid-cols-3 p{font-size:11px;line-height:1.5;margin-top:8px}
 
-/* Expertise: text left, collage right */
-html body .al section.expertise-white.two{grid-template-columns:1fr 1.25fr;gap:12px;padding-inline:14px}
-html body .al .expertise-white h2{font-size:22px!important}
-html body .al .expertise-white .icons{gap:14px 8px;font-size:13px}
-html body .al .expertise-white .icons svg{width:28px;height:28px}
-html body .al .collage.exp{height:270px}
-html body .al .collage.exp>div{border-width:3px}
+/* Expertise: clean stack on mobile (readable 2x2 grid above collage) */
+html body .al section.expertise-white.two{grid-template-columns:1fr;gap:28px;padding-inline:20px}
+html body .al .expertise-white h2{font-size:30px!important}
+html body .al .expertise-white .icons{gap:20px 16px;font-size:18px}
+html body .al .expertise-white .icons svg{width:32px;height:32px}
+html body .al .expertise-white .icons p{font-size:13.5px!important;line-height:1.5!important}
+html body .al .collage.exp{height:300px;width:100%}
+html body .al .collage.exp>div{border-width:4px}
 
 html body .al .strip{grid-template-columns:repeat(4,1fr);padding:24px 10px;gap:0;font-size:12px}
 html body .al .strip-item{padding:6px 3px;gap:8px}
 html body .al .strip-item:not(:last-child){border-right:1px solid #F7C1C155}
 html body .al .strip-item svg{width:22px;height:22px}
-html body .al .four{grid-template-columns:repeat(4,1fr);gap:6px;padding-inline:14px}
-html body .al .four>div{border-radius:8px}
+html body .al .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px 40px}
+html body .al .four>div{border-radius:14px;padding:20px 16px!important;min-height:0!important;min-width:0}
+html body .al .four>div span{font-size:22px!important}
+html body .al .four>div h3{font-size:17px!important;line-height:1.25!important;margin:10px 0 6px!important}
+html body .al .four>div p{font-size:13.5px!important;line-height:1.5!important}
 
 /* Stages: staggered left, centre, right */
 html body .al .stage>div:last-child{padding-bottom:12px}
