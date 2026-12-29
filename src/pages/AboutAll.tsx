@@ -15,11 +15,11 @@ import { AboutHighlights } from "../components/about/AboutHighlights";
 import { AboutInvite } from "../components/about/AboutInvite";
 import { AboutTrust } from "../components/about/AboutTrust";
 import { AboutServiceCards } from "../components/about/AboutServiceCards";
+import { AboutValues } from "../components/about/AboutValues";
 import { AboutProcess } from "../components/about/AboutProcess";
 
 const img = (n: string) => `/about/${n}.jpg`;
 const pic = (n: string) => <img src={img(n)} alt="AISkin clinic" />;
-const services = ["Skin", "Hair", "Injectables", "Laser", "Wellness"];
 const stages = [["Consultation", "Individualized Clinical Assessment"], ["Treatment Plan", "Transparent & Accessible Care"], ["Follow-up", "Warm, Unhurried Hospitality"]];
 const ring = ["gallery-desk", "gallery-rooms", "story-consultation", "gallery-signboard", "gallery-lounge", "cta-exterior"];
 const why = ["Individualized Clinical Assessment", "Warm Unhurried Hospitality", "Transparent & Accessible Care", "Result-oriented Treatments", "Affordable Premium Care", "Safe & Trustworthy"];
@@ -29,7 +29,6 @@ const skillIcons = [
   "M4 20l4-4M7 13l4 4M9 15l8-8-4-4-8 8M15 5l4 4M17 7l3-3",
   "M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4",
 ];
-const panels = ["hero-reception", "story-waiting-area", "story-consultation", "gallery-rooms", "gallery-signboard"];
 const phone = "+91 99404 42496";
 const mail = "aiskinclinic24@gmail.com";
 const reveal = { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: false, amount: 0.05 }, transition: { duration: 0.5, ease: "easeOut" } };
@@ -129,9 +128,9 @@ const css = `
 .title>img{filter:blur(6px);transform:scale(1.05);opacity:.3}
 .title{overflow:hidden}
 .al section{padding-inline:max(20px,10.5vw)}
-#services{column-gap:80px;padding-top:56px;padding-bottom:56px}
+#services{grid-template-columns:0.72fr 1fr;column-gap:48px;padding-top:56px;padding-bottom:56px}
 #services h2{padding-top:0;margin:0}
-#services .svc-img{position:relative;width:100%;height:420px;margin-top:24px;overflow:hidden;border-radius:12px}
+#services .svc-img{position:relative;width:100%;max-width:100%;aspect-ratio:4/3;height:auto;margin-top:20px;overflow:hidden;border-radius:12px}
 #services .svc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #services .item{border-top:1px solid #FDF4F244;padding:30px 0;cursor:pointer}
 #services .item:last-child{border-bottom:1px solid #FDF4F244}
@@ -282,7 +281,7 @@ export default function AboutAll() {
 
         <AboutMarquee />
 
-        <section id="services" className="two" style={{ alignItems: "end" }}>
+        <section id="services" className="two" style={{ alignItems: "start" }}>
           <div>
             <h2>Our <em>Services</em></h2>
             <div className="svc-img">
@@ -295,34 +294,147 @@ export default function AboutAll() {
                 transition={{ duration: 0.45 }}
               />
             </div>
+            <p style={{ marginTop: 18, fontSize: 16, lineHeight: 1.7, color: "rgba(253,244,242,0.88)" }}>
+              {[
+                "Personalized skin care planned around an individual clinical assessment, warmth, and transparency.",
+                "Hair and scalp concerns assessed carefully in an unhurried consultation tailored to you.",
+                "Thoughtful injectable care discussed clearly with you before any treatment begins.",
+                "Laser options where suitability and comfort are checked thoroughly at your consultation.",
+                "Holistic aesthetic wellness designed around your personal goals and comfort.",
+              ][open]}
+            </p>
           </div>
           <div>
-            {services.map((s, i) => (
-              <div className={`item${open === i ? " active" : ""}`} key={s} onClick={() => setOpen(i)}>
-                <h3>0{i + 1}&nbsp;&nbsp;{s}</h3>
+            {[
+              { name: "Skin", desc: "Individualized assessment and personalized care plans." },
+              { name: "Hair", desc: "Hair and scalp concerns, starting with a consultation." },
+              { name: "Injectables", desc: "Discussed with you clearly before any treatment." },
+              { name: "Laser", desc: "Suitability checked carefully at your consultation." },
+              { name: "Wellness", desc: "Ask us what is right for your goals." },
+            ].map((s, i) => (
+              <div className={`item${open === i ? " active" : ""}`} key={s.name} onClick={() => setOpen(i)} style={{ padding: "20px 0" }}>
+                <h3 style={{ fontSize: 30 }}>0{i + 1}&nbsp;&nbsp;{s.name}</h3>
+                <p style={{ margin: "6px 0 0 54px", fontSize: 15, lineHeight: 1.55, color: open === i ? "#F7C1C1" : "rgba(253,244,242,0.72)" }}>
+                  {s.desc}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="inside-white" style={{ paddingTop: 48, paddingBottom: 48 }}>
-          <h2 style={{ fontSize: "clamp(36px,5vw,72px)", marginBottom: 32 }}>Inside AISkin</h2>
-          <div className="panels">
-            {panels.map((p) => {
-              const pos =
-                p === "gallery-signboard"
-                  ? "center 35%"
-                  : p === "hero-reception"
-                    ? "center 45%"
-                    : p === "story-waiting-area"
-                      ? "center 70%"
-                      : "center center";
-              return (
-                <div key={p}>
-                  <img src={img(p)} alt="AISkin clinic" style={{ objectPosition: pos }} />
-                </div>
-              );
-            })}
+        <section className="inside-white" data-no-replay style={{ paddingTop: 64, paddingBottom: 64 }}>
+          <div style={{ textAlign: "center", marginBottom: 48 }}>
+            <motion.h2
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.05 }}
+              transition={{ duration: 0.55, ease: "easeOut" }}
+              style={{ fontSize: "clamp(34px,4.2vw,56px)", margin: 0, color: "#2B1F22" }}
+            >
+              Inside AISkin
+            </motion.h2>
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: false, amount: 0.05 }}
+              transition={{ duration: 0.6, delay: 0.12, ease: "easeOut" }}
+              style={{
+                width: 96,
+                height: 2,
+                background: "#6B2A33",
+                margin: "14px auto 0",
+                transformOrigin: "center",
+              }}
+            />
+          </div>
+
+          <div className="two" style={{ alignItems: "center" }}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.05 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              style={{ textAlign: "center", maxWidth: 520, margin: "0 auto" }}
+            >
+              <p
+                style={{
+                  fontFamily: "Marcellus, serif",
+                  fontSize: "clamp(20px, 2vw, 28px)",
+                  lineHeight: 1.5,
+                  color: "#2B1F22",
+                  margin: "0 0 28px",
+                }}
+              >
+                “AISkin focuses on personalized, result-oriented aesthetic care, combining refined clinical experiences with warmth, transparency, and accessible pricing.”
+              </p>
+              <a
+                className="pill"
+                href="#contact"
+                style={{ background: "#6B2A33", color: "#FDF4F2" }}
+              >
+                Book a consultation
+              </a>
+            </motion.div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1.15fr 1fr",
+                gap: 14,
+                alignItems: "center",
+              }}
+            >
+              {[
+                { name: "story-waiting-area", label: "Waiting Area", h: 290, yFrom: 28 },
+                { name: "story-consultation", label: "Consultation Room", h: 370, yFrom: -28 },
+                { name: "gallery-rooms", label: "Treatment Rooms", h: 290, yFrom: 28 },
+              ].map((item, idx) => (
+                <motion.div
+                  key={item.name}
+                  initial={{ opacity: 0, y: item.yFrom }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={{ y: -8 }}
+                  viewport={{ once: false, amount: 0.05 }}
+                  transition={{ duration: 0.65, delay: idx * 0.1, ease: "easeOut" }}
+                  style={{
+                    position: "relative",
+                    height: item.h,
+                    borderRadius: 24,
+                    overflow: "hidden",
+                    boxShadow: "0 18px 40px rgba(42,18,23,0.16)",
+                  }}
+                >
+                  <img
+                    src={img(item.name)}
+                    alt={`AISkin ${item.label}`}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background: "linear-gradient(to top, rgba(42,18,23,0.75) 0%, transparent 50%)",
+                      pointerEvents: "none",
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: "absolute",
+                      left: 12,
+                      right: 12,
+                      bottom: 12,
+                      color: "#FDF4F2",
+                      fontFamily: "Marcellus, serif",
+                      fontSize: 13,
+                      textAlign: "center",
+                    }}
+                  >
+                    {item.label}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -340,11 +452,13 @@ export default function AboutAll() {
 
         <AboutTrust />
 
+        <AboutValues />
+
         <section className="split-sec dark-bg">
-          <motion.div className="split-img" {...reveal}>
+          <motion.div className="split-img" {...reveal} style={{ aspectRatio: "3/4", maxWidth: 460, width: "100%", margin: "0 auto" }}>
             <img src={img("story-consultation")} alt="AISkin consultation room" />
           </motion.div>
-          <motion.div className="split-text" {...reveal}>
+          <motion.div className="split-text" {...reveal} style={{ paddingLeft: 32 }}>
             <span className="split-label">Our speciality</span>
             <h2>Results with a safe, trusted experience</h2>
             <p>Every plan starts with a consultation, moves to a treatment plan made for you, and continues with follow-up. Our focus is result-oriented treatment with safety and trust for every patient.</p>
@@ -424,7 +538,20 @@ export default function AboutAll() {
           <motion.div {...reveal}>
             <h2>Our Expertise</h2>
             <div className="icons">
-              {skillIcons.map((d, i) => <div key={d}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{services[i]}</div>)}
+              {[
+                { title: "Skin", text: "Skin care planned around an individual clinical assessment and your personal goals." },
+                { title: "Hair", text: "Hair and scalp concerns assessed carefully in a calm, unhurried consultation." },
+                { title: "Injectables", text: "Thoughtful injectable care discussed clearly with you before any treatment." },
+                { title: "Laser", text: "Suitability and comfort checked carefully at your consultation before starting." },
+              ].map((item, i) => (
+                <div key={item.title}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={skillIcons[i]} /></svg>
+                  <div>{item.title}</div>
+                  <p style={{ fontFamily: "Manrope, sans-serif", fontSize: 14, lineHeight: 1.55, color: "#4B3A3E", margin: "6px 0 0" }}>
+                    {item.text}
+                  </p>
+                </div>
+              ))}
             </div>
           </motion.div>
           <div className="collage exp">
@@ -450,13 +577,38 @@ export default function AboutAll() {
 
         <div className="four">
           {[
-            { name: "gallery-desk", pos: "center 55%" },
-            { name: "entrance-sign", pos: "center center" },
-            { name: "gallery-rooms", pos: "center center" },
-            { name: "gallery-lounge", pos: "center 45%" },
-          ].map((g) => (
-            <motion.div key={g.name} {...reveal}>
-              <img src={img(g.name)} alt="AISkin clinic" style={{ objectPosition: g.pos }} />
+            { num: "01", title: "Individualized Clinical Assessment", text: "Every plan begins with your unique skin goals." },
+            { num: "02", title: "Warm, Unhurried Hospitality", text: "Unhurried care in a warm and welcoming space." },
+            { num: "03", title: "Transparent & Accessible Care", text: "Accessible care with clear, upfront pricing." },
+            { num: "04", title: "Safe & Trustworthy", text: "Result-oriented treatments with premium care." },
+          ].map((box) => (
+            <motion.div
+              key={box.num}
+              {...reveal}
+              style={{
+                background: "#4F242D",
+                border: "1px solid rgba(247,193,193,0.22)",
+                borderRadius: 16,
+                padding: "28px 24px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                color: "#FDF4F2",
+                aspectRatio: "auto",
+                minHeight: 220,
+              }}
+            >
+              <span style={{ fontFamily: "'Bodoni Moda', serif", fontStyle: "italic", fontSize: 28, color: "#F7C1C1" }}>
+                {box.num}
+              </span>
+              <div>
+                <h3 style={{ fontFamily: "Marcellus, serif", fontSize: 22, color: "#FDF4F2", margin: "0 0 10px" }}>
+                  {box.title}
+                </h3>
+                <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(253,244,242,0.85)", margin: 0 }}>
+                  {box.text}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -472,7 +624,6 @@ export default function AboutAll() {
 
         {/* 4. Numbered */}
         <div className="dark">
-        <div className="banner-wrap"><div className="banner">{pic("cta-exterior")}</div></div>
         <section className="dk" style={{ paddingTop: 48 }}>
           {stages.map(([title, text], i) => (
             <div className="stage" key={title}>
@@ -480,7 +631,18 @@ export default function AboutAll() {
                 <span className="stage-label">{i === 0 ? "Stage One" : i === 1 ? "Stage Two" : "Stage Three"}</span>
                 <motion.span className="num-wrap" initial="hide" whileInView="show" viewport={{ once: false, amount: 0.05 }} style={{ display: "block" }}><motion.span className="num" style={{ display: "block" }} variants={{ hide: { y: "100%" }, show: { y: 0 } }} transition={{ duration: 0.8 }}>0{i + 1}</motion.span></motion.span>
               </div>
-              <div style={{ justifySelf: i === 0 ? "start" : i === 1 ? "center" : "end", textAlign: i === 0 ? "left" : i === 1 ? "center" : "right" }}><h3 style={{ fontSize: "clamp(28px,3.8vw,54px)" }}>{title}</h3><p style={{ fontSize: "clamp(15px,1.4vw,19px)" }}>{text}</p></div>
+              <div
+                style={{
+                  justifySelf: i === 0 ? "start" : i === 1 ? "center" : "end",
+                  textAlign: i === 0 ? "left" : i === 1 ? "center" : "right",
+                  maxWidth: 520,
+                  width: "100%",
+                  paddingBottom: 24,
+                }}
+              >
+                <h3 style={{ fontSize: "clamp(28px,3.8vw,54px)", margin: "0 0 8px" }}>{title}</h3>
+                <p style={{ fontSize: "clamp(15px,1.3vw,18px)", lineHeight: 1.65, margin: 0, overflowWrap: "break-word" }}>{text}</p>
+              </div>
             </div>
           ))}
         </section>

@@ -121,13 +121,13 @@ export function AboutProcess() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0.05 }}
             transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
-            className="overflow-hidden rounded-2xl shadow-md"
+            className="self-center overflow-hidden rounded-2xl shadow-md"
           >
             <img
               src={photos.first.src}
               alt={photos.first.alt}
               loading="lazy"
-              className="h-full min-h-[240px] w-full object-cover"
+              className="h-[200px] w-full object-cover md:h-[210px]"
             />
           </motion.div>
 
@@ -155,13 +155,13 @@ export function AboutProcess() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0.05 }}
             transition={{ duration: 0.55, delay: 0.1, ease: 'easeOut' }}
-            className="overflow-hidden rounded-2xl shadow-md"
+            className="self-center overflow-hidden rounded-2xl shadow-md"
           >
             <img
               src={photos.second.src}
               alt={photos.second.alt}
               loading="lazy"
-              className="h-full min-h-[240px] w-full object-cover"
+              className="h-[200px] w-full object-cover md:h-[210px]"
             />
           </motion.div>
 
