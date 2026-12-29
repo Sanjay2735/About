@@ -124,6 +124,8 @@ const css = `
 .al .dark section.expertise-white .collage>div{border-color:#FFFFFF}
 .al .dark section.journey-white{background:#FFFFFF;color:#2B1F22}
 .al .dark section.inside-white{background:#FFFFFF;color:#2B1F22}
+.al .dark section.story-white{background:#FFFFFF;color:#2B1F22}
+.al .dark section.story-white .collage>div{border-color:#FFFFFF}
 .al .dark .item{border-color:#FDF4F244}
 .title>img{filter:blur(6px);transform:scale(1.05);opacity:.3}
 .title{overflow:hidden}
@@ -521,7 +523,7 @@ export default function AboutAll() {
 
         {/* 3. Photography */}
         <div className="dark">
-        <section className="dk story-grid">
+        <section className="story-white story-grid">
           <div className="collage">
             <div style={{ right: 0, top: 0 }}>{pic("hero-reception")}</div>
             <div style={{ left: 0, bottom: 0 }}>{pic("story-consultation")}</div>

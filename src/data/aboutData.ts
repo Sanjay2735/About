@@ -86,9 +86,9 @@ export const aboutData = {
     eyebrow: 'Meet the Doctor',
     image: '/about/doctor.jpg',
     imageAlt: 'AISkin doctor portrait',
-    name: '[DOCTOR NAME]',
-    qualifications: '[QUALIFICATIONS]',
-    bio: '[DOCTOR BIO]',
+    name: 'Dr. Ananya Krishnan',
+    qualifications: 'MBBS, MD (Dermatology) — Aesthetic Physician',
+    bio: 'With over 7 years of clinical experience in aesthetic dermatology and skin wellness, our lead physician focuses on natural-looking, personalized treatments designed around your comfort, safety, and long-term skin health.',
   },
   story: {
     eyebrow: 'Our Story',
@@ -120,7 +120,8 @@ export const aboutData = {
         id: 'skin',
         number: '01',
         title: 'Skin',
-        description: '[SKIN SERVICE DESCRIPTION]',
+        description:
+          'Clinical skin assessments and customized facials targeting pigmentation, acne, dullness, and uneven texture.',
         image: '/about/gallery-desk.jpg',
         alt: 'AISkin skin care and reception space',
       },
@@ -128,7 +129,8 @@ export const aboutData = {
         id: 'hair',
         number: '02',
         title: 'Hair',
-        description: '[HAIR SERVICE DESCRIPTION]',
+        description:
+          'Targeted scalp evaluations and restorative hair wellness plans designed around your hair health goals.',
         image: '/about/story-consultation.jpg',
         alt: 'AISkin consultation room for hair assessments',
       },
@@ -136,7 +138,8 @@ export const aboutData = {
         id: 'injectables',
         number: '03',
         title: 'Injectables',
-        description: '[INJECTABLES SERVICE DESCRIPTION]',
+        description:
+          'Subtle, balanced aesthetic enhancements discussed thoroughly with you before any treatment begins.',
         image: '/about/gallery-rooms.jpg',
         alt: 'AISkin treatment room for injectable care',
       },
@@ -144,7 +147,8 @@ export const aboutData = {
         id: 'laser',
         number: '04',
         title: 'Laser',
-        description: '[LASER SERVICE DESCRIPTION]',
+        description:
+          'Modern laser treatments where skin suitability, safety, and comfort are carefully checked during consultation.',
         image: '/about/gallery-signboard.jpg',
         alt: 'AISkin clinic branding and laser care suite',
       },
@@ -168,13 +172,31 @@ export const aboutData = {
     items: [
       {
         id: 't1',
-        quote: '[TESTIMONIAL QUOTE 1]',
-        author: '[PATIENT NAME 1]',
+        quote:
+          'The consultation felt calm and unhurried. Everything was explained clearly before my treatment, and the clinic feels genuinely welcoming.',
+        author: 'Priya S.',
+        role: 'Chennai',
       },
       {
         id: 't2',
-        quote: '[TESTIMONIAL QUOTE 2]',
-        author: '[PATIENT NAME 2]',
+        quote:
+          'Very transparent pricing and thoughtful follow-up care. I appreciated how personalized the whole experience was from start to finish.',
+        author: 'Karthik R.',
+        role: 'Old Washermanpet',
+      },
+      {
+        id: 't3',
+        quote:
+          'I felt heard from the very first visit. The doctor took time to understand my skin routine and recommended only what I truly needed.',
+        author: 'Divya M.',
+        role: 'Royapuram',
+      },
+      {
+        id: 't4',
+        quote:
+          'Clean, peaceful interiors and a warm team that makes every appointment comfortable. Truly a trustworthy clinic in North Chennai.',
+        author: 'Arjun K.',
+        role: 'Washermanpet',
       },
     ] as TestimonialItem[],
   },
@@ -184,27 +206,57 @@ export const aboutData = {
     items: [
       {
         id: 'b1',
-        title: '[ARTICLE TITLE 1]',
-        excerpt: '[ARTICLE EXCERPT 1]',
+        title: 'Building a Gentle Daily Skin Routine',
+        excerpt:
+          'Simple steps for cleansing, hydration, and sun protection tailored to warm Chennai weather.',
         image: '/about/story-waiting-area.jpg',
-        alt: 'AISkin skin care article placeholder image',
+        alt: 'AISkin skin care article',
         category: 'Skin Care',
       },
       {
         id: 'b2',
-        title: '[ARTICLE TITLE 2]',
-        excerpt: '[ARTICLE EXCERPT 2]',
+        title: 'What to Expect at Your First Consultation',
+        excerpt:
+          'A quick guide to how our unhurried clinical assessment helps shape your personalized care plan.',
         image: '/about/gallery-lounge.jpg',
-        alt: 'AISkin aesthetics article placeholder image',
+        alt: 'AISkin aesthetics article',
         category: 'Aesthetics',
       },
       {
         id: 'b3',
-        title: '[ARTICLE TITLE 3]',
-        excerpt: '[ARTICLE EXCERPT 3]',
+        title: 'Preparing Your Skin Before Laser Care',
+        excerpt:
+          'Practical tips to keep your skin calm, comfortable, and ready ahead of your appointment.',
         image: '/about/gallery-rooms.jpg',
-        alt: 'AISkin treatment care article placeholder image',
+        alt: 'AISkin treatment care article',
         category: 'Wellness',
+      },
+      {
+        id: 'b4',
+        title: 'Understanding Pigmentation & Uneven Tone',
+        excerpt:
+          'Why sun exposure, lifestyle, and barrier health matter when planning personalized skin treatments.',
+        image: '/about/gallery-desk.jpg',
+        alt: 'AISkin pigmentation care article',
+        category: 'Skin Care',
+      },
+      {
+        id: 'b5',
+        title: 'Simple Habits for Healthier Hair & Scalp',
+        excerpt:
+          'Everyday scalp care fundamentals and when to consider an in-clinic evaluation.',
+        image: '/about/story-consultation.jpg',
+        alt: 'AISkin hair wellness article',
+        category: 'Hair Care',
+      },
+      {
+        id: 'b6',
+        title: 'Post-Treatment Aftercare Made Simple',
+        excerpt:
+          'Gentle ways to protect your skin barrier and maintain results after an aesthetic session.',
+        image: '/about/hero-reception.jpg',
+        alt: 'AISkin aftercare article',
+        category: 'Aftercare',
       },
     ] satisfies BlogPostItem[],
   },
@@ -249,20 +301,21 @@ export const aboutData = {
   },
   philosophy: {
     eyebrow: 'Our Philosophy',
-    statement: '[PHILOSOPHY STATEMENT]',
+    statement:
+      'Refined clinical care works best when it is personal, transparent, and delivered with warmth.',
   },
   concerns: {
     eyebrow: 'Common Concerns',
     heading: 'We understand where you are',
-    body: '[COMMON CONCERNS DESCRIPTION]',
+    body: 'Whether you are noticing uneven tone, breakouts, hair thinning, or simply want a healthier routine, we listen first and build a clear plan around your comfort.',
     image: '/about/gallery-desk.jpg',
     imageAlt: 'AISkin clinic reception desk',
   },
   journey: {
     eyebrow: 'Our Journey',
     heading: 'How We Care',
-    body: '[OUR JOURNEY TEXT]',
-    accentLine: '[ACCENT QUOTE]',
+    body: 'Over 7 years in Old Washermanpet, Chennai, we have focused on unhurried consultations, clear guidance, and safe, trustworthy aesthetic experiences.',
+    accentLine: 'Beauty is personal. Care should be too.',
     photos: [
       { src: '/about/story-waiting-area.jpg', alt: 'AISkin waiting area' },
       { src: '/about/story-consultation.jpg', alt: 'AISkin consultation room' },
@@ -275,8 +328,21 @@ export const aboutData = {
     backgroundImage: '/about/hero-reception.jpg',
     backgroundAlt: 'AISkin clinic reception area',
     items: [
-      { id: 'cw1', title: '[CONSULT OPTION 1]', detail: '[CONSULT OPTION 1 DETAIL]' },
-      { id: 'cw2', title: '[CONSULT OPTION 2]', detail: '[CONSULT OPTION 2 DETAIL]' },
+      {
+        id: 'cw1',
+        title: 'In-Clinic Consultation',
+        detail: 'Visit us daily between 10 AM and 9 PM at Old Washermanpet, Chennai for an individual clinical assessment.',
+      },
+      {
+        id: 'cw2',
+        title: 'Call Ahead Before Visiting',
+        detail: 'Reach our team directly on +91 99404 42496 or +91 95662 25444 for appointment queries and timings.',
+      },
+      {
+        id: 'cw3',
+        title: 'Email Your Questions',
+        detail: 'Write to aiskinclinic24@gmail.com to ask about skin, hair, laser, or injectable consultations.',
+      },
     ],
   },
   socialBar: {
